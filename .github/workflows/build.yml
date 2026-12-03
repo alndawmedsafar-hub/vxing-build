@@ -7,11 +7,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Clone Veloren
         run: git clone https://github.com/veloren/veloren.git
-      - name: Rebrand to Vxing
+      - name: Rebrand to Vxing World
         run: |
-          cp icon.png veloren/icon.png
-          cp loading.jpg veloren/loading.jpg
-          echo "Vxing World - Rebranded!"
+          cp icon.png veloren/assets/voxygen/element/v_logo.png
+          cp loading.jpg veloren/assets/voxygen/element/ui/generic/frames/loading_screen/loading_bg.png
+          grep -rl "Veloren" --include="*.rs" veloren/voxygen/ | xargs sed -i 's/Veloren/Vxing World/g'
+          echo "Vxing World - Done!"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:

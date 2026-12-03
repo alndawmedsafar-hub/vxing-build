@@ -7,24 +7,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Clone Veloren
         run: git clone https://github.com/veloren/veloren.git
-
       - name: Rebrand to Vxing
         run: |
           cp icon.png veloren/assets/voxygen/element/v_logo.png
           cp loading.jpg veloren/assets/voxygen/element/ui/generic/frames/loading_screen/loading_bg.png
           grep -rl "Veloren" --include="*.rs" veloren/voxygen/ | xargs sed -i 's/Veloren/Vxing World/g'
-
+          echo "Vxing World - Done!"
       - name: Install Rust + Android NDK
         run: |
           rustup target add aarch64-linux-android
           cargo install cargo-ndk
-          echo "ANDROID_NDK_HOME=/opt/android-ndk" >> $GITHUB_ENV
-
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK_ROOT" >> $GITHUB_ENV
       - name: Build APK
         run: |
           cd veloren
           cargo ndk -t arm64-v8a -o ./apk build --release -p veloren-voxygen
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

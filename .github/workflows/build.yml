@@ -13,9 +13,12 @@ jobs:
           cp loading.jpg veloren/assets/voxygen/element/ui/generic/frames/loading_screen/loading_bg.png
           grep -rl "Veloren" --include="*.rs" veloren/voxygen/ | xargs sed -i 's/Veloren/Vxing World/g'
           echo "Vxing World - Done!"
-      - name: Install Rust + Android NDK
+      - name: Install Rust + Android Target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - name: Install cargo-ndk
         run: |
-          rustup target add aarch64-linux-android
           cargo install cargo-ndk
           echo "ANDROID_NDK_HOME=$ANDROID_NDK_ROOT" >> $GITHUB_ENV
       - name: Build APK

@@ -1,9 +1,19 @@
-name: Build APK
+name: Build Vxing World
 on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Test
-        run: echo "Vxing Build Works!"
+      - name: Clone Veloren
+        run: git clone https://github.com/veloren/veloren.git
+      - name: Rebrand to Vxing
+        run: |
+          cp icon.png veloren/icon.png
+          cp loading.jpg veloren/loading.jpg
+          echo "Vxing World - Rebranded!"
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vxing-World
+          path: veloren

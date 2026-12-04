@@ -17,6 +17,12 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
+      - name: Install target for Veloren toolchain
+        run: |
+          cd veloren
+          rustup show
+          rustup target add aarch64-linux-android
+          rustup target list --installed
       - name: Install cargo-ndk
         run: |
           cargo install cargo-ndk

@@ -1,4 +1,4 @@
-name: Build Vxing APK
+name: Build Vxing World Linux
 on: [push]
 jobs:
   build:
@@ -13,26 +13,18 @@ jobs:
           cp loading.jpg veloren/assets/voxygen/element/ui/generic/frames/loading_screen/loading_bg.png
           grep -rl "Veloren" --include="*.rs" veloren/voxygen/ | xargs sed -i 's/Veloren/Vxing World/g'
           echo "Vxing World - Done!"
-      - name: Install Rust + Android Target
+      - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android
-      - name: Install target for Veloren toolchain
+      - name: Install Dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y libudev-dev libasound2-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev libvulkan-dev
+      - name: Build Linux
         run: |
           cd veloren
-          rustup show
-          rustup target add aarch64-linux-android
-          rustup target list --installed
-      - name: Install cargo-ndk
-        run: |
-          cargo install cargo-ndk
-          echo "ANDROID_NDK_HOME=$ANDROID_NDK_ROOT" >> $GITHUB_ENV
-      - name: Build APK
-        run: |
-          cd veloren
-          cargo ndk -t arm64-v8a -o ./apk build --release -p veloren-voxygen
-      - name: Upload APK
+          cargo build --release -p veloren-voxygen
+      - name: Upload Linux Build
         uses: actions/upload-artifact@v4
         with:
-          name: Vxing-World-APK
-          path: veloren/apk/*.apk
+          name: Vxing-World-Linux
+          path: veloren/target/release/veloren-voxygen
